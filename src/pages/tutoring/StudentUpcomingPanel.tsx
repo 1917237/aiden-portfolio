@@ -3,12 +3,10 @@ import { formatDurationLabel } from '../../tutoring/bookingDurationConfig'
 import { formatSlotRange } from '../../tutoring/format'
 import { formatTimezoneLabel, getDateKeyInTimezone } from '../../tutoring/timezoneUtils'
 import { supabase } from '../../lib/supabase'
+import { UNCONFIRMED_CLASS_VISIBLE_MS } from '../../tutoring/config'
 import { CollapsibleSection } from './CollapsibleSection'
 import type { StudentLesson } from './StudentLessonsCalendar'
 import { LATE_CANCEL_AGREEMENT, LATE_CANCEL_HOURS, isLateCancel } from '../../tutoring/lateCancelPolicy'
-
-/** Caps how long a forgotten, never-confirmed class can sit at the top. */
-const UNCONFIRMED_CLASS_VISIBLE_MS = 24 * 60 * 60 * 1000
 
 type UpcomingLesson = {
   id: string
@@ -149,7 +147,6 @@ export function StudentUpcomingPanel({
         | null
       const start = Array.isArray(slot) ? slot[0]?.start_time : slot?.start_time
       if (!start) continue
-      // Started classes stay (with their join link) until the tutor confirms them.
       if (new Date(start).getTime() < now - UNCONFIRMED_CLASS_VISIBLE_MS) continue
       const duration = row.duration_minutes ?? 50
       upcoming.push({

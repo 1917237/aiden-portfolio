@@ -13,3 +13,9 @@ export const CLASS_COST_CENTS = DEFAULT_CLASS_RATE_CENTS
  * so notification text stays in the same zone.
  */
 export const TUTOR_SCHEDULE_TIMEZONE = 'America/Los_Angeles'
+
+/**
+ * Started classes stay "current" (join link shown, link editable) until the tutor confirms them.
+ * Caps how long a forgotten, never-confirmed class lingers.
+ */
+export const UNCONFIRMED_CLASS_VISIBLE_MS = 24 * 60 * 60 * 1000

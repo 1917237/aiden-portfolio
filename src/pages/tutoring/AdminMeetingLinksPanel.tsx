@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { formatSlotRange } from '../../tutoring/format'
 import { supabase } from '../../lib/supabase'
+import { UNCONFIRMED_CLASS_VISIBLE_MS } from '../../tutoring/config'
 import { useAdminTimezone } from '../../tutoring/AdminTimezoneContext'
 
 type IndividualRow = {
@@ -108,7 +109,7 @@ export function AdminMeetingLinksPanel({ refreshKey = 0 }: Props) {
       if (!slot?.start_time) continue
       const name = unwrapProfile(row.profiles)
 
-      if (new Date(slot.start_time).getTime() < now) continue
+      if (new Date(slot.start_time).getTime() < now - UNCONFIRMED_CLASS_VISIBLE_MS) continue
 
       const seriesId = (row.series_id as string | null) ?? null
       const bookingUrl = ((row.meeting_url as string | null) ?? '').trim()
