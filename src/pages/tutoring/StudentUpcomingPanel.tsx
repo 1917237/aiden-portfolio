@@ -7,6 +7,9 @@ import { CollapsibleSection } from './CollapsibleSection'
 import type { StudentLesson } from './StudentLessonsCalendar'
 import { LATE_CANCEL_AGREEMENT, LATE_CANCEL_HOURS, isLateCancel } from '../../tutoring/lateCancelPolicy'
 
+/** Caps how long a forgotten, never-confirmed class can sit at the top. */
+const UNCONFIRMED_CLASS_VISIBLE_MS = 24 * 60 * 60 * 1000
+
 type UpcomingLesson = {
   id: string
   series_id: string | null
@@ -146,7 +149,8 @@ export function StudentUpcomingPanel({
         | null
       const start = Array.isArray(slot) ? slot[0]?.start_time : slot?.start_time
       if (!start) continue
-      if (new Date(start).getTime() < now) continue
+      // Started classes stay (with their join link) until the tutor confirms them.
+      if (new Date(start).getTime() < now - UNCONFIRMED_CLASS_VISIBLE_MS) continue
       const duration = row.duration_minutes ?? 50
       upcoming.push({
         id: row.id as string,
@@ -314,7 +318,11 @@ export function StudentUpcomingPanel({
             className={`w-full text-left ${onSelectLesson ? `${lessonButtonClass} cursor-pointer` : ''}`}
           >
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-sm font-semibold text-ink-muted">Upcoming class</p>
+              <p className="text-sm font-semibold text-ink-muted">
+                {new Date(nextLesson.start_time).getTime() <= Date.now()
+                  ? 'Class in progress'
+                  : 'Upcoming class'}
+              </p>
             </div>
             <p className="mt-2 font-display text-2xl font-semibold tracking-tight">
               {formatSlotRange(nextLesson.start_time, nextLesson.end_time, timeZone)}
@@ -323,7 +331,7 @@ export function StudentUpcomingPanel({
               {formatDurationLabel(nextLesson.duration_minutes)}
               {nextLesson.series_id ? ' · Weekly series' : null}
             </p>
-            {onSelectLesson ? (
+            {onSelectLesson && new Date(nextLesson.start_time).getTime() > Date.now() ? (
               <p className="mt-2 text-xs font-medium text-sage-deep">Tap to cancel or reschedule</p>
             ) : null}
           </button>
