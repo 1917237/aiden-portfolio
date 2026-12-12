@@ -330,7 +330,7 @@ function TutoringCalendarPage() {
           Available
         </span>
         <span className="flex items-center gap-2">
-          <span className="inline-block h-3 w-3 border border-line bg-bg-elevated/80" />
+          <span className="inline-block h-3 w-3 border border-line bg-[#c5ccc3]" />
           Unavailable
         </span>
         <span className="flex items-center gap-2">

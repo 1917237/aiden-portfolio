@@ -41,7 +41,7 @@ function cellBg(state: ReturnType<typeof getWeekCellState>) {
   if (state === 'blocked') return 'bg-red-100'
   if (state === 'extra') return 'bg-sky-100'
   if (state === 'available') return 'bg-white'
-  return 'bg-bg-elevated/80'
+  return 'bg-[#c5ccc3]'
 }
 
 function displayCellState(
