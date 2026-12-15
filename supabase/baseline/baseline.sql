@@ -175,10 +175,11 @@ CREATE FUNCTION public.admin_book_slot(p_student_id uuid, p_slot_id uuid, p_dura
 declare
   v_booking_id uuid;
   v_start timestamptz;
-  v_is_booked boolean;
   v_occupy_end timestamptz;
   v_duration integer;
   v_held integer;
+  v_slot_id uuid;
+  v_hist timestamptz;
 begin
   if not public.is_admin() then
     raise exception 'Not authorized';
@@ -198,8 +199,8 @@ begin
 
   perform public.lock_booking_calendar();
 
-  select start_time, is_booked
-  into v_start, v_is_booked
+  select start_time
+  into v_start
   from public.availability_slots
   where id = p_slot_id
   for update;
@@ -208,7 +209,12 @@ begin
     raise exception 'Slot not found';
   end if;
 
-  if v_is_booked then
+  if exists (
+    select 1
+    from public.bookings
+    where slot_id = p_slot_id
+      and status = 'booked'
+  ) then
     raise exception 'Slot is already booked';
   end if;
 
@@ -220,15 +226,44 @@ begin
     raise exception 'Another lesson is already scheduled during that time';
   end if;
 
-  update public.availability_slots
-  set end_time = v_occupy_end
-  where id = p_slot_id;
+  v_slot_id := p_slot_id;
 
-  delete from public.availability_slots
-  where is_booked = false
-    and id <> p_slot_id
-    and start_time >= v_start
-    and start_time < v_occupy_end;
+  -- A cancelled or completed class still owns this slot. Nudge that old slot
+  -- off the exact start (still the same minute on the calendar) so the new
+  -- class can take the time without deleting the old class.
+  if exists (select 1 from public.bookings where slot_id = p_slot_id) then
+    v_hist := v_start;
+    loop
+      v_hist := v_hist + interval '1 microsecond';
+      exit when not exists (
+        select 1 from public.availability_slots where start_time = v_hist
+      );
+    end loop;
+
+    update public.availability_slots
+    set start_time = v_hist,
+        end_time = v_hist + (end_time - start_time),
+        is_booked = false
+    where id = p_slot_id;
+
+    insert into public.availability_slots (start_time, end_time, is_booked)
+    values (v_start, v_occupy_end, false)
+    returning id into v_slot_id;
+  else
+    update public.availability_slots
+    set end_time = v_occupy_end,
+        is_booked = false
+    where id = v_slot_id;
+  end if;
+
+  delete from public.availability_slots s
+  where s.is_booked = false
+    and s.id <> v_slot_id
+    and s.start_time >= v_start
+    and s.start_time < v_occupy_end
+    and not exists (
+      select 1 from public.bookings b where b.slot_id = s.id
+    );
 
   v_held := public.hold_credits_for_lesson(p_student_id, v_duration, false);
 
@@ -239,7 +274,7 @@ begin
     pay_later,
     charged_cents
   )
-  values (p_student_id, p_slot_id, v_duration, false, nullif(v_held, 0))
+  values (p_student_id, v_slot_id, v_duration, false, nullif(v_held, 0))
   returning id into v_booking_id;
 
   return v_booking_id;
@@ -5608,5 +5643,109 @@ end;
 $$;
 
 revoke all on function public.maintain_one_rolling_series(uuid) from public, anon, authenticated;
+
+notify pgrst, 'reload schema';
+
+-- Future weekly availability (migration 60).
+
+create table if not exists public.weekly_availability_plan (
+  id boolean primary key default true check (id),
+  effective_on date not null,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.weekly_availability_plan_cells (
+  day_of_week smallint not null,
+  start_minutes smallint not null,
+  primary key (day_of_week, start_minutes),
+  constraint weekly_availability_plan_cells_day_check check (day_of_week between 0 and 6),
+  constraint weekly_availability_plan_cells_minutes_check check (start_minutes >= 0 and start_minutes < 1440)
+);
+
+alter table public.weekly_availability_plan enable row level security;
+alter table public.weekly_availability_plan_cells enable row level security;
+
+drop policy if exists "Admin manages future weekly plan" on public.weekly_availability_plan;
+create policy "Admin manages future weekly plan"
+  on public.weekly_availability_plan
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+drop policy if exists "Admin manages future weekly cells" on public.weekly_availability_plan_cells;
+create policy "Admin manages future weekly cells"
+  on public.weekly_availability_plan_cells
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+create or replace function public.apply_due_weekly_availability_plan()
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_on date;
+begin
+  select effective_on into v_on
+  from public.weekly_availability_plan
+  where id;
+
+  if v_on is null then
+    return false;
+  end if;
+
+  if v_on > (timezone('America/Los_Angeles', now()))::date then
+    return false;
+  end if;
+
+  delete from public.weekly_availability;
+
+  insert into public.weekly_availability (day_of_week, start_minutes)
+  select day_of_week, start_minutes
+  from public.weekly_availability_plan_cells;
+
+  delete from public.weekly_availability_plan_cells;
+  delete from public.weekly_availability_plan where id;
+
+  return true;
+end;
+$$;
+
+grant execute on function public.apply_due_weekly_availability_plan() to authenticated;
+
+create or replace function public.maintain_all_rolling_weekly()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_series_id uuid;
+  v_results jsonb := '[]'::jsonb;
+  v_one jsonb;
+  v_count integer := 0;
+begin
+  perform public.apply_due_weekly_availability_plan();
+
+  for v_series_id in
+    select id
+    from public.weekly_series
+    where active = true
+      and rolling = true
+  loop
+    v_one := public.maintain_one_rolling_series(v_series_id);
+    v_results := v_results || jsonb_build_array(v_one);
+    v_count := v_count + 1;
+  end loop;
+
+  return jsonb_build_object(
+    'series_count', v_count,
+    'ran_at', now(),
+    'results', v_results
+  );
+end;
+$$;
 
 notify pgrst, 'reload schema';

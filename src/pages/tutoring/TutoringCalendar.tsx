@@ -84,6 +84,13 @@ function TutoringCalendarPage() {
     if (!hasLoaded) setDataLoading(true)
     setError(null)
 
+    const { data: planApplied, error: planError } = await supabase.rpc(
+      'apply_due_weekly_availability_plan',
+    )
+    if (!planError && planApplied) {
+      await regenerateBookableSlots()
+    }
+
     const [weeklyResult, extrasResult, blockoutsResult, bookingsResult, studentsResult] =
       await Promise.all([
         supabase.from('weekly_availability').select('day_of_week, start_minutes'),
