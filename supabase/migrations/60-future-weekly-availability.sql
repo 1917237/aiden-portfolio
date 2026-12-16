@@ -20,6 +20,9 @@ create table if not exists public.weekly_availability_plan_cells (
 alter table public.weekly_availability_plan enable row level security;
 alter table public.weekly_availability_plan_cells enable row level security;
 
+grant select, insert, update, delete on public.weekly_availability_plan to authenticated;
+grant select, insert, update, delete on public.weekly_availability_plan_cells to authenticated;
+
 drop policy if exists "Admin manages future weekly plan" on public.weekly_availability_plan;
 create policy "Admin manages future weekly plan"
   on public.weekly_availability_plan

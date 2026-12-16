@@ -5749,3 +5749,8 @@ end;
 $$;
 
 notify pgrst, 'reload schema';
+
+-- Grants for future weekly plan (migration 61).
+grant select, insert, update, delete on public.weekly_availability_plan_cells to authenticated;
+
+notify pgrst, 'reload schema';

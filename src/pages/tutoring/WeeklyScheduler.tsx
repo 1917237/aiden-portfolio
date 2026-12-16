@@ -117,12 +117,14 @@ export function WeeklyScheduler({ onSaved, onError, onMessage }: Props) {
     const current = keysFromRows(weeklyResult.data)
     setTutorKeys(current)
 
+    const planError = planResult.error ?? cellsResult.error
     const planMissing =
-      planResult.error?.message.includes('weekly_availability_plan') ||
-      planResult.error?.code === 'PGRST205' ||
-      cellsResult.error?.message.includes('weekly_availability_plan')
+      planError?.code === 'PGRST205' ||
+      /does not exist|schema cache|Could not find the table/i.test(planError?.message ?? '')
 
-    if (planMissing) {
+    if (planError && !planMissing) {
+      onError(planError.message)
+    } else if (planMissing) {
       onError('Run supabase/migrations/60-future-weekly-availability.sql in the Supabase SQL Editor first.')
       if (!futureCopiedRef.current) {
         setFutureKeys(new Set(current))
