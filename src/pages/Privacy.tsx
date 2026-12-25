@@ -1,5 +1,4 @@
 import { Reveal } from '../components/Reveal'
-import { usePortfolio } from '../lib/PortfolioContext'
 
 const sections = [
   {
@@ -25,11 +24,15 @@ const sections = [
 ]
 
 export function Privacy() {
-  const { siteContent, hasValue } = usePortfolio()
-  const email = siteContent.email
+  const email = 'aidenluo@outlook.com'
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
+      <p className="mb-10">
+        <a className="font-display text-base font-semibold tracking-tight text-ink" href="/">
+          Aiden Luo
+        </a>
+      </p>
       <Reveal immediate>
         <p className="label-mono">Privacy</p>
         <h1 className="mt-4 font-display text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-[1.05] tracking-tight text-ink">
@@ -51,16 +54,10 @@ export function Privacy() {
         <section>
           <h2 className="font-display text-xl font-semibold text-ink">Contact</h2>
           <p className="mt-3 leading-relaxed text-ink-muted">
-            {hasValue(email) ? (
-              <>
-                Questions or deletion requests:{' '}
-                <a className="text-ink underline" href={`mailto:${email}`}>
-                  {email}
-                </a>
-              </>
-            ) : (
-              'Questions or deletion requests: use the contact page.'
-            )}
+            Questions or deletion requests:{' '}
+            <a className="text-ink underline" href={`mailto:${email}`}>
+              {email}
+            </a>
           </p>
         </section>
       </div>

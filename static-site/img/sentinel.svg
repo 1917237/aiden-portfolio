@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Sentinel AI">
+  <rect width="800" height="600" fill="#111318"/>
+  <rect x="48" y="48" width="704" height="504" rx="12" fill="none" stroke="#2a2f37" stroke-width="2"/>
+  <text x="80" y="140" fill="#8aa9ff" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="22" letter-spacing="3">NVIDIA HACKATHON</text>
+  <text x="80" y="230" fill="#e6e8ec" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="64" font-weight="700">Sentinel AI</text>
+  <text x="80" y="290" fill="#9ba3ae" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="24">Six agents. Simulate, detect, investigate.</text>
+  <g fill="none" stroke="#8aa9ff" stroke-width="2">
+    <rect x="80" y="360" width="140" height="72" rx="8"/>
+    <rect x="250" y="360" width="140" height="72" rx="8"/>
+    <rect x="420" y="360" width="140" height="72" rx="8"/>
+    <rect x="590" y="360" width="130" height="72" rx="8"/>
+  </g>
+  <g fill="#e6e8ec" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" text-anchor="middle">
+    <text x="150" y="402">SIM</text>
+    <text x="320" y="402">DETECT</text>
+    <text x="490" y="402">INVESTIGATE</text>
+    <text x="655" y="402">REPORT</text>
+  </g>
+</svg>

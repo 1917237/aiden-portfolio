@@ -1,0 +1,764 @@
+{
+  "name": "Aiden Luo",
+  "footerLeft": "\u00a9 2026 Aiden Luo",
+  "footerRight": "San Diego / Santa Cruz",
+  "updatedAt": 1798219711740,
+  "pages": [
+    {
+      "id": "home",
+      "href": "index.html",
+      "label": "Home",
+      "title": "Aiden Luo",
+      "nav": true,
+      "project": false,
+      "blocks": [
+        {
+          "id": "home-hero",
+          "type": "heading",
+          "level": 1,
+          "html": "<b>Hi, I'm Aiden</b>, a Robotics Engineer from San Diego"
+        },
+        {
+          "id": "home-copy",
+          "type": "stack",
+          "className": "home-copy",
+          "blocks": [
+            {
+              "id": "home-about",
+              "type": "group",
+              "blocks": [
+                {
+                  "id": "home-about-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "About Me"
+                },
+                {
+                  "id": "home-about-t",
+                  "type": "text",
+                  "html": "<p>I'm a Robotics Engineering student at UC Santa Cruz, class of 2028. I like closing the loop between software and hardware: vision systems that drive motors, mechanisms that survive outdoors, and embedded UIs that have to work on a real car.</p><p>This summer I interned as a Research Development Software Engineer at IPLUSMOBOT in Hangzhou. Outside of builds I tutor math, and I'm an Eagle Scout.</p>"
+                }
+              ]
+            },
+            {
+              "id": "home-interests",
+              "type": "group",
+              "blocks": [
+                {
+                  "id": "home-interests-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "Interests"
+                },
+                {
+                  "id": "home-interests-t",
+                  "type": "text",
+                  "html": "<ul class=\"note-list\"><li>Hiking and backpacking</li><li>Surfing and fishing</li><li>Martial arts</li><li>Cars and DIY electronics</li><li>Tutoring</li></ul>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "home-split",
+          "type": "split",
+          "className": "home-split",
+          "left": [
+            {
+              "id": "home-resume-h",
+              "type": "heading",
+              "level": 3,
+              "html": "Resume"
+            },
+            {
+              "id": "home-resume-f",
+              "type": "file",
+              "href": "files/Aiden-Luo-resume.pdf",
+              "label": "Aiden Luo Resume",
+              "meta": "Aiden-Luo-resume.pdf \u00b7 103 KB",
+              "kind": "PDF"
+            }
+          ],
+          "right": [
+            {
+              "id": "home-contact-h",
+              "type": "heading",
+              "level": 3,
+              "html": "Contact Information"
+            },
+            {
+              "id": "home-contact-t",
+              "type": "text",
+              "html": "<ul class=\"note-list\"><li><a href=\"mailto:aidenluo@outlook.com\">aidenluo@outlook.com</a></li><li><a href=\"tel:8582806020\">(858) 280-6020</a></li><li>San Diego, CA</li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "home-div",
+          "type": "divider"
+        },
+        {
+          "id": "home-projects",
+          "type": "section",
+          "blocks": [
+            {
+              "id": "home-projects-h",
+              "type": "heading",
+              "level": 2,
+              "html": "Projects"
+            },
+            {
+              "id": "home-cards",
+              "type": "cards",
+              "cols": 2,
+              "items": [
+                {
+                  "href": "turbo-gauge.html",
+                  "src": "img/turbo-gauge-dash.png",
+                  "alt": "Turbo Gauge dual display preview",
+                  "title": "Turbo Gauge",
+                  "text": "DIY OBD-II boost, IAT, and oil temp gauge for a 2025 Acura Integra",
+                  "contain": true
+                },
+                {
+                  "href": "fog-collector.html",
+                  "src": "img/fog-collector.png",
+                  "alt": "Fog collector door mechanism prototype",
+                  "title": "Fog Collector Door",
+                  "text": "Motorized door that opens for fog collection and closes to keep dust out",
+                  "contain": false
+                },
+                {
+                  "href": "pan-tilt-turret.html",
+                  "src": "img/turret-final.jpg",
+                  "alt": "Pan-tilt tracking turret on a desk",
+                  "title": "Tracking Turret",
+                  "text": "Vision-guided pan/tilt turret that keeps a laser on a moving target",
+                  "contain": true
+                },
+                {
+                  "href": "sentinel-ai.html",
+                  "src": "img/sentinel.svg",
+                  "alt": "Sentinel AI project cover",
+                  "title": "Sentinel AI",
+                  "text": "Multi-agent system that simulates, detects, and investigates cloud breaches",
+                  "contain": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "Robotics Engineering student at UC Santa Cruz. Projects in computer vision, mechanisms, and embedded systems."
+    },
+    {
+      "id": "turbo-gauge",
+      "href": "turbo-gauge.html",
+      "label": "Turbo Gauge",
+      "title": "Turbo Gauge \u00b7 Aiden Luo",
+      "nav": true,
+      "project": true,
+      "cover": "img/turbo-gauge-dash.png",
+      "blocks": [
+        {
+          "id": "tg-h1",
+          "type": "heading",
+          "level": 1,
+          "html": "Turbo Gauge"
+        },
+        {
+          "id": "tg-hero",
+          "type": "split",
+          "className": "proj-hero",
+          "left": [
+            {
+              "id": "tg-car",
+              "type": "carousel",
+              "slides": [
+                {
+                  "src": "img/turbo-gauge-dash.png",
+                  "alt": "Dual round gauge preview",
+                  "cap": "Dual display simulator",
+                  "contain": true
+                },
+                {
+                  "src": "img/turbo-gauge-face-light.jpg",
+                  "alt": "Light engraved turbo boost face",
+                  "cap": "Light engraved face",
+                  "contain": true
+                },
+                {
+                  "src": "img/turbo-gauge-face-dark.jpg",
+                  "alt": "Dark engraved turbo boost face",
+                  "cap": "Dark engraved face",
+                  "contain": true
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "id": "tg-h3a",
+              "type": "heading",
+              "level": 3,
+              "html": "Custom OBD gauge for my Integra"
+            },
+            {
+              "id": "tg-ta",
+              "type": "text",
+              "html": "<p>A DIY boost, intake air temperature, and oil temperature gauge for a 2025 Acura Integra. I wanted a dual round-display layout that off-the-shelf units did not give me, at a price that made sense, without splicing factory sensors.</p>"
+            },
+            {
+              "id": "tg-h3b",
+              "type": "heading",
+              "level": 3,
+              "html": "What it is"
+            },
+            {
+              "id": "tg-tb",
+              "type": "text",
+              "html": "<p>Read-only OBD-II / CAN data into an ESP32, shown on two round TFTs: a 2.1&quot; GC9B72 for boost and a 1.28&quot; GC9A01 for IAT and oil temp. Power is planned from a fused 12V tap through a buck converter. Unplug the OBD cable and the car is stock again.</p>"
+            },
+            {
+              "id": "tg-h3c",
+              "type": "heading",
+              "level": 3,
+              "html": "Specs"
+            },
+            {
+              "id": "tg-tc",
+              "type": "text",
+              "html": "<ul class=\"note-list\"><li>ESP32 firmware and dual SPI displays</li><li>Read-only OBD-II path, no ECU harness splice</li><li>Day/night UI work on real round panels</li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "tg-div",
+          "type": "divider"
+        },
+        {
+          "id": "tg-notes",
+          "type": "section",
+          "blocks": [
+            {
+              "id": "tg-notes-h",
+              "type": "heading",
+              "level": 2,
+              "html": "Build notes"
+            },
+            {
+              "id": "tg-notes-split",
+              "type": "split",
+              "className": "proj-hero",
+              "left": [
+                {
+                  "id": "tg-why-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "Why I started it"
+                },
+                {
+                  "id": "tg-why-t",
+                  "type": "text",
+                  "html": "<p>There aren't decent gauges for this car with the specs I wanted, and the close options were expensive. Building it myself lets me keep the dual-display layout and a car-safe data path.</p>"
+                }
+              ],
+              "right": [
+                {
+                  "id": "tg-hard-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "Hard parts"
+                },
+                {
+                  "id": "tg-hard-t",
+                  "type": "text",
+                  "html": "<p>The round UI took several passes before the faces looked even. Brightness matching between the two screens mattered on the bench. Power, shared SPI, 5V vs 3.3V levels, and a later dash-pod cable plan are denser than a breadboard toy. Which PIDs the 2025 Integra actually exposes still has to be proven on the car.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tg-stand-h",
+          "type": "heading",
+          "level": 3,
+          "html": "Where it stands"
+        },
+        {
+          "id": "tg-stand-t",
+          "type": "text",
+          "html": "<p>Still in progress. The visual direction is working in the simulator, and bench hardware is bringing up the dual round displays. Next is live OBD/CAN data, then power, cabling, and a printed mount for the Integra.</p>"
+        },
+        {
+          "id": "tg-cad",
+          "type": "cad",
+          "heading": "CAD assembly",
+          "intro": "The gauge housing and mounts, exported from CAD. Use the part list, explode, section, and measure tools to inspect the assembly.",
+          "models": [
+            {
+              "src": "models/turbo-gauge.glb",
+              "title": "Turbo gauge",
+              "label": "Turbo gauge"
+            }
+          ]
+        },
+        {
+          "id": "tg-div2",
+          "type": "divider"
+        },
+        {
+          "id": "tg-pnav",
+          "type": "pnav"
+        }
+      ],
+      "description": "DIY OBD-II boost, intake air temperature, and oil temperature gauge for a 2025 Acura Integra."
+    },
+    {
+      "id": "fog-collector",
+      "href": "fog-collector.html",
+      "label": "Fog Collector",
+      "title": "Fog Collector Door \u00b7 Aiden Luo",
+      "nav": true,
+      "project": true,
+      "cover": "img/fog-collector.png",
+      "blocks": [
+        {
+          "id": "fog-h1",
+          "type": "heading",
+          "level": 1,
+          "html": "Fog Collector Door"
+        },
+        {
+          "id": "fog-hero",
+          "type": "split",
+          "className": "proj-hero",
+          "left": [
+            {
+              "id": "fog-img",
+              "type": "image",
+              "src": "img/fog-collector.png",
+              "alt": "Chain-driven fog collector door prototype",
+              "cap": "Prototype drivetrain on the collector frame",
+              "contain": false
+            }
+          ],
+          "right": [
+            {
+              "id": "fog-h3a",
+              "type": "heading",
+              "level": 3,
+              "html": "Professor-sponsored research"
+            },
+            {
+              "id": "fog-ta",
+              "type": "text",
+              "html": "<p>A motorized door that opens for fog collection and closes to keep dust and debris out of remote fog collectors near farms and open terrain.</p>"
+            },
+            {
+              "id": "fog-h3b",
+              "type": "heading",
+              "level": 3,
+              "html": "The problem"
+            },
+            {
+              "id": "fog-tb",
+              "type": "text",
+              "html": "<p>Fog collectors often sit in remote sites. In one location, tractors kicked up heavy dust that could contaminate the system. The door stays closed when collection is not needed, and opens when fog is present so the collector can do its job.</p>"
+            },
+            {
+              "id": "fog-h3c",
+              "type": "heading",
+              "level": 3,
+              "html": "Design change"
+            },
+            {
+              "id": "fog-tc",
+              "type": "text",
+              "html": "<ul class=\"note-list\"><li>Moved from a four-motor layout to a single-motor chain drive</li><li>About 25% fewer components, and the door closes better</li><li>CAD, 20% scale 3D print, then a full-scale outdoor version</li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "fog-div",
+          "type": "divider"
+        },
+        {
+          "id": "fog-built",
+          "type": "section",
+          "blocks": [
+            {
+              "id": "fog-built-h",
+              "type": "heading",
+              "level": 2,
+              "html": "How it is built"
+            },
+            {
+              "id": "fog-built-split",
+              "type": "split",
+              "className": "proj-hero",
+              "left": [
+                {
+                  "id": "fog-mech-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "Mechanism"
+                },
+                {
+                  "id": "fog-mech-t",
+                  "type": "text",
+                  "html": "<p>Solid polycarbonate doors ride a drivetrain meant for reliable open/close cycles in dusty, remote conditions. I CAD'd the mechanism, printed a scale prototype to check motion, and developed the full-scale outdoor version.</p>"
+                }
+              ],
+              "right": [
+                {
+                  "id": "fog-con-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "Constraints"
+                },
+                {
+                  "id": "fog-con-t",
+                  "type": "text",
+                  "html": "<p>Torque has to move the panels outdoors without overbuilding the drivetrain. The door has to open all the way so it does not block fog flow, stay tolerant of dust and weather, and leave room for motors and wiring later.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fog-stand-h",
+          "type": "heading",
+          "level": 3,
+          "html": "Where it stands"
+        },
+        {
+          "id": "fog-stand-t",
+          "type": "text",
+          "html": "<p>Still in progress. Mechanical design and fabrication are underway. Motor integration and field-ready actuation are next, including open/close on a schedule or condition trigger.</p>"
+        },
+        {
+          "id": "fog-cad",
+          "type": "cad",
+          "heading": "CAD assembly",
+          "intro": "Orbit the door mechanism, isolate parts, explode the assembly, cut a section, and measure between two points.",
+          "models": [
+            {
+              "src": "models/fog-collector.glb",
+              "title": "Fog collector door",
+              "label": "Fog collector door"
+            }
+          ]
+        },
+        {
+          "id": "fog-div2",
+          "type": "divider"
+        },
+        {
+          "id": "fog-pnav",
+          "type": "pnav"
+        }
+      ],
+      "description": "Motorized door that opens for fog collection and closes to keep dust and debris out."
+    },
+    {
+      "id": "pan-tilt-turret",
+      "href": "pan-tilt-turret.html",
+      "label": "Tracking Turret",
+      "title": "Tracking Turret \u00b7 Aiden Luo",
+      "nav": true,
+      "project": true,
+      "cover": "img/turret-final.jpg",
+      "blocks": [
+        {
+          "id": "tu-h1",
+          "type": "heading",
+          "level": 1,
+          "html": "Tracking Turret"
+        },
+        {
+          "id": "tu-hero",
+          "type": "split",
+          "className": "proj-hero",
+          "left": [
+            {
+              "id": "tu-car",
+              "type": "carousel",
+              "slides": [
+                {
+                  "src": "img/turret-final.jpg",
+                  "alt": "Final tracking turret build",
+                  "cap": "Final build",
+                  "contain": true
+                },
+                {
+                  "src": "img/turret-v1.jpg",
+                  "alt": "V1 turret prototype",
+                  "cap": "V1 prototype",
+                  "contain": true
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "id": "tu-h3a",
+              "type": "heading",
+              "level": 3,
+              "html": "Vision that moves hardware"
+            },
+            {
+              "id": "tu-ta",
+              "type": "text",
+              "html": "<p>A vision-guided pan/tilt turret, built with a partner, that tracks a target with YOLO and a Kalman filter, then PID-drives steppers from a Teensy so a laser stays on the target.</p>"
+            },
+            {
+              "id": "tu-h3b",
+              "type": "heading",
+              "level": 3,
+              "html": "The loop"
+            },
+            {
+              "id": "tu-tb",
+              "type": "text",
+              "html": "<p>A Mac runs Ultralytics YOLO and a 2D Kalman filter on a live camera feed, sends pixel error over USB serial to a Teensy 4.1, and the Teensy PID-controls NEMA steppers through closed-loop drivers. A laser on the mount shows aim.</p>"
+            },
+            {
+              "id": "tu-h3c",
+              "type": "heading",
+              "level": 3,
+              "html": "Control"
+            },
+            {
+              "id": "tu-tc",
+              "type": "text",
+              "html": "<ul class=\"note-list\"><li>Idle, track, and manual modes from a local Flask UI</li><li>Live pan/tilt PID gains</li><li>Belt-driven tilt and a 3D-printed structure</li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "tu-div",
+          "type": "divider"
+        },
+        {
+          "id": "tu-demos",
+          "type": "section",
+          "blocks": [
+            {
+              "id": "tu-demos-h",
+              "type": "heading",
+              "level": 2,
+              "html": "Demos"
+            },
+            {
+              "id": "tu-videos",
+              "type": "split",
+              "className": "proj-hero",
+              "left": [
+                {
+                  "id": "tu-vid1",
+                  "type": "video",
+                  "src": "https://www.youtube.com/embed/tu23g2kht-A",
+                  "title": "Final build: tracking a hand in real time",
+                  "cap": "Final build: tracking a hand in real time. Video by Caleb Mitchell."
+                }
+              ],
+              "right": [
+                {
+                  "id": "tu-vid2",
+                  "type": "video",
+                  "src": "https://www.youtube.com/embed/IyYg82eugwg",
+                  "title": "V1 turret first prototype",
+                  "cap": "V1 turret first prototype / motion demo. Video by Caleb Mitchell."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tu-hard-h",
+          "type": "heading",
+          "level": 3,
+          "html": "What was hard"
+        },
+        {
+          "id": "tu-hard-t",
+          "type": "text",
+          "html": "<p>Closing the loop meant fighting lag and oscillation at the same time. Too much PID gain and the turret hunts; too little and it loses the target. Deadbands, Kalman noise, and serial timing all had to be tuned so short detection dropouts did not yank the motors. Mechanically, the printed structure had to stay stiff enough that the laser matched what vision thought was center.</p>"
+        },
+        {
+          "id": "tu-out-h",
+          "type": "heading",
+          "level": 3,
+          "html": "Outcome"
+        },
+        {
+          "id": "tu-out-t",
+          "type": "text",
+          "html": "<p>Shipped a working end-to-end demo: live camera to YOLO to Kalman to serial error to Teensy PID to pan/tilt steppers, with a laser on target. Next improvements are returning to a true center pose in idle, stronger multi-target selection, and cleaner packaging for demos.</p>"
+        },
+        {
+          "id": "tu-cad",
+          "type": "cad",
+          "heading": "CAD assembly",
+          "intro": "Switch between the current turret and the V1 prototype. Isolate a part, explode the stack, or measure a span.",
+          "models": [
+            {
+              "src": "models/turret.glb",
+              "title": "Tracking turret",
+              "label": "Current build"
+            },
+            {
+              "src": "models/turret-v1.glb",
+              "title": "Turret V1",
+              "label": "V1 prototype"
+            }
+          ]
+        },
+        {
+          "id": "tu-div2",
+          "type": "divider"
+        },
+        {
+          "id": "tu-pnav",
+          "type": "pnav"
+        }
+      ],
+      "description": "Vision-guided pan/tilt turret, built with a partner, that keeps a laser on a moving target."
+    },
+    {
+      "id": "sentinel-ai",
+      "href": "sentinel-ai.html",
+      "label": "Sentinel AI",
+      "title": "Sentinel AI \u00b7 Aiden Luo",
+      "nav": true,
+      "project": true,
+      "cover": "img/sentinel.svg",
+      "blocks": [
+        {
+          "id": "se-h1",
+          "type": "heading",
+          "level": 1,
+          "html": "Sentinel AI"
+        },
+        {
+          "id": "se-hero",
+          "type": "split",
+          "className": "proj-hero",
+          "left": [
+            {
+              "id": "se-img",
+              "type": "image",
+              "src": "img/sentinel.svg",
+              "alt": "Sentinel AI pipeline cover",
+              "cap": "24-hour NVIDIA hackathon build, May 2026",
+              "contain": true
+            }
+          ],
+          "right": [
+            {
+              "id": "se-h3a",
+              "type": "heading",
+              "level": 3,
+              "html": "Multi-agent cloud security"
+            },
+            {
+              "id": "se-ta",
+              "type": "text",
+              "html": "<p>A 24-hour NVIDIA hackathon build: a multi-agent system that simulates, detects, and investigates cloud security breaches.</p>"
+            },
+            {
+              "id": "se-h3b",
+              "type": "heading",
+              "level": 3,
+              "html": "Why we built it"
+            },
+            {
+              "id": "se-tb",
+              "type": "text",
+              "html": "<p>Cloud breaches on platforms like AWS are expensive because of downtime, incident response, and compliance fallout. We wanted a system that does more than raise an alert: something that can simulate threats, catch suspicious activity, and dig into incidents the way a security analyst would.</p>"
+            },
+            {
+              "id": "se-h3c",
+              "type": "heading",
+              "level": 3,
+              "html": "Architecture"
+            },
+            {
+              "id": "se-tc",
+              "type": "text",
+              "html": "<ul class=\"note-list\"><li>Six specialized LLM agents with focused jobs</li><li>NVIDIA Nemotron models via OpenRouter</li><li>Coordinated through the OpenClaw agent framework</li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "se-div",
+          "type": "divider"
+        },
+        {
+          "id": "se-ran",
+          "type": "section",
+          "blocks": [
+            {
+              "id": "se-ran-h",
+              "type": "heading",
+              "level": 2,
+              "html": "How it ran"
+            },
+            {
+              "id": "se-ran-split",
+              "type": "split",
+              "className": "proj-hero",
+              "left": [
+                {
+                  "id": "se-pipe-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "Pipeline"
+                },
+                {
+                  "id": "se-pipe-t",
+                  "type": "text",
+                  "html": "<p>The agents handed findings between stages so detection output fed investigation, and investigation fed a structured incident narrative. Responders see what happened and why, beyond a raw alarm.</p>"
+                }
+              ],
+              "right": [
+                {
+                  "id": "se-hack-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "Hackathon constraints"
+                },
+                {
+                  "id": "se-hack-t",
+                  "type": "text",
+                  "html": "<p>Twenty-four hours forced ruthless scope control: which agents were essential, what to stub, and what to demo live. Coordinating six agents without messy loops was as much of the work as the security logic itself.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "se-out-h",
+          "type": "heading",
+          "level": 3,
+          "html": "Outcome"
+        },
+        {
+          "id": "se-out-t",
+          "type": "text",
+          "html": "<p>We shipped a working end-to-end demo: simulation, detection, and autonomous investigation across the six-agent system. Next improvements would be deeper AWS telemetry, stronger false-positive evaluation, and a cleaner operator UI.</p>"
+        },
+        {
+          "id": "se-div2",
+          "type": "divider"
+        },
+        {
+          "id": "se-pnav",
+          "type": "pnav"
+        }
+      ],
+      "description": "Multi-agent system that simulates, detects, and investigates cloud security breaches."
+    }
+  ]
+}

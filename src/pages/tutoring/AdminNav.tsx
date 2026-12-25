@@ -5,7 +5,7 @@ import { useStudentNotifications } from '../../tutoring/useStudentNotifications'
 import { TimezoneSelect } from './TimezoneSelect'
 
 type Props = {
-  current: 'dashboard' | 'calendar' | 'students' | 'insights' | 'notifications' | 'portfolio'
+  current: 'dashboard' | 'calendar' | 'students' | 'insights' | 'notifications'
 }
 
 export function AdminNav({ current }: Props) {
@@ -38,9 +38,6 @@ export function AdminNav({ current }: Props) {
       </Link>
       <Link to="/tutoring/insights" className={linkClass('insights')}>
         Insights
-      </Link>
-      <Link to="/tutoring/portfolio" className={linkClass('portfolio')}>
-        Portfolio
       </Link>
       <Link to="/tutoring/notifications" className={linkClass('notifications')}>
         Notifications

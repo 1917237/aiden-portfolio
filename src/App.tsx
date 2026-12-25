@@ -1,13 +1,6 @@
-import { lazy, Suspense, type ReactNode } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { Layout } from './components/Layout'
-import { About } from './pages/About'
-import { Contact } from './pages/Contact'
-import { Home } from './pages/Home'
-import { ProjectDetail } from './pages/ProjectDetail'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { Privacy } from './pages/Privacy'
-import { Projects } from './pages/Projects'
-import { Resume } from './pages/Resume'
 import { TutoringShell } from './pages/tutoring/TutoringShell'
 
 const TutoringCalendar = lazy(() =>
@@ -40,11 +33,6 @@ const TutoringResetPassword = lazy(() =>
     default: m.TutoringResetPassword,
   })),
 )
-const TutoringPortfolioAdmin = lazy(() =>
-  import('./pages/tutoring/TutoringPortfolioAdmin').then((m) => ({
-    default: m.TutoringPortfolioAdmin,
-  })),
-)
 
 function TutoringFallback() {
   return (
@@ -60,6 +48,27 @@ function TutoringPage({ children }: { children: ReactNode }) {
       <Suspense fallback={<TutoringFallback />}>{children}</Suspense>
     </TutoringShell>
   )
+}
+
+function HardRedirect({ to }: { to: string }) {
+  useEffect(() => {
+    window.location.replace(to)
+  }, [to])
+  return null
+}
+
+const PROJECT_PAGES: Record<string, string> = {
+  'turbo-gauge': '/turbo-gauge.html',
+  'fog-collector-door-mechanism': '/fog-collector.html',
+  'fog-collector': '/fog-collector.html',
+  'pan-tilt-tracking-turret': '/pan-tilt-turret.html',
+  'pan-tilt-turret': '/pan-tilt-turret.html',
+  'sentinel-ai': '/sentinel-ai.html',
+}
+
+function ProjectSlugRedirect() {
+  const { slug } = useParams()
+  return <HardRedirect to={PROJECT_PAGES[slug || ''] || '/'} />
 }
 
 export default function App() {
@@ -132,27 +141,17 @@ export default function App() {
             </TutoringPage>
           }
         />
-        <Route
-          path="tutoring/portfolio"
-          element={
-            <TutoringPage>
-              <TutoringPortfolioAdmin />
-            </TutoringPage>
-          }
-        />
+        <Route path="tutoring/portfolio" element={<Navigate to="/tutoring/dashboard" replace />} />
         <Route path="tutoring" element={<Navigate to="/tutoring/login" replace />} />
 
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="projects" element={<Projects />} />
-          <Route path="projects/:slug" element={<ProjectDetail />} />
-          <Route path="about" element={<About />} />
-          <Route path="resume" element={<Resume />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="privacy" element={<Privacy />} />
-          <Route path="contact/message" element={<Navigate to="/contact#message" replace />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
+        <Route path="privacy" element={<Privacy />} />
+        <Route path="projects" element={<HardRedirect to="/" />} />
+        <Route path="projects/:slug" element={<ProjectSlugRedirect />} />
+        <Route path="about" element={<HardRedirect to="/" />} />
+        <Route path="resume" element={<HardRedirect to="/" />} />
+        <Route path="contact" element={<HardRedirect to="/" />} />
+        <Route path="contact/message" element={<HardRedirect to="/" />} />
+        <Route path="*" element={<HardRedirect to="/" />} />
       </Routes>
     </BrowserRouter>
   )
