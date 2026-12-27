@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "\u00a9 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798219711740,
+  "updatedAt": 1798356762732,
   "pages": [
     {
       "id": "home",
@@ -13,49 +13,66 @@
       "project": false,
       "blocks": [
         {
-          "id": "home-hero",
-          "type": "heading",
-          "level": 1,
-          "html": "<b>Hi, I'm Aiden</b>, a Robotics Engineer from San Diego"
-        },
-        {
-          "id": "home-copy",
-          "type": "stack",
-          "className": "home-copy",
-          "blocks": [
+          "id": "home-hero-split",
+          "type": "split",
+          "className": "home-hero",
+          "left": [
             {
-              "id": "home-about",
-              "type": "group",
-              "blocks": [
-                {
-                  "id": "home-about-h",
-                  "type": "heading",
-                  "level": 3,
-                  "html": "About Me"
-                },
-                {
-                  "id": "home-about-t",
-                  "type": "text",
-                  "html": "<p>I'm a Robotics Engineering student at UC Santa Cruz, class of 2028. I like closing the loop between software and hardware: vision systems that drive motors, mechanisms that survive outdoors, and embedded UIs that have to work on a real car.</p><p>This summer I interned as a Research Development Software Engineer at IPLUSMOBOT in Hangzhou. Outside of builds I tutor math, and I'm an Eagle Scout.</p>"
-                }
-              ]
+              "id": "home-hero",
+              "type": "heading",
+              "level": 1,
+              "html": "<b>Hi, I'm Aiden</b>, a Robotics Engineer from San Diego"
             },
             {
-              "id": "home-interests",
-              "type": "group",
+              "id": "home-copy",
+              "type": "stack",
+              "className": "home-copy",
               "blocks": [
                 {
-                  "id": "home-interests-h",
-                  "type": "heading",
-                  "level": 3,
-                  "html": "Interests"
+                  "id": "home-about",
+                  "type": "group",
+                  "blocks": [
+                    {
+                      "id": "home-about-h",
+                      "type": "heading",
+                      "level": 3,
+                      "html": "About Me"
+                    },
+                    {
+                      "id": "home-about-t",
+                      "type": "text",
+                      "html": "<p>I'm a Robotics Engineering student at UC Santa Cruz, class of 2028. I like closing the loop between software and hardware: vision systems that drive motors, mechanisms that survive outdoors, and embedded UIs that have to work on a real car.</p><p>This summer I interned as a Research Development Software Engineer at IPLUSMOBOT in Hangzhou. Outside of builds I tutor math, and I'm an Eagle Scout.</p>"
+                    }
+                  ]
                 },
                 {
-                  "id": "home-interests-t",
-                  "type": "text",
-                  "html": "<ul class=\"note-list\"><li>Hiking and backpacking</li><li>Surfing and fishing</li><li>Martial arts</li><li>Cars and DIY electronics</li><li>Tutoring</li></ul>"
+                  "id": "home-interests",
+                  "type": "group",
+                  "blocks": [
+                    {
+                      "id": "home-interests-h",
+                      "type": "heading",
+                      "level": 3,
+                      "html": "Interests"
+                    },
+                    {
+                      "id": "home-interests-t",
+                      "type": "text",
+                      "html": "<ul class=\"note-list\"><li>Hiking and backpacking</li><li>Surfing and fishing</li><li>Martial arts</li><li>Cars and DIY electronics</li><li>Tutoring</li></ul>"
+                    }
+                  ]
                 }
               ]
+            }
+          ],
+          "right": [
+            {
+              "id": "home-photo",
+              "type": "image",
+              "src": "img/aiden.jpg",
+              "alt": "Aiden Luo",
+              "cap": "",
+              "contain": false
             }
           ]
         },

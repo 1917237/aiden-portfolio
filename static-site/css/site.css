@@ -205,6 +205,9 @@ body{min-height:100vh;background:#fff}
 .pf-frame img,.pf-slide-img img,.pf-pn-img img{object-fit:cover}
 .pf-frame.pf-contain img,.pf-slide-img.pf-contain img,.pf-card-img.pf-contain img{object-fit:contain;background:#0b0d11}
 .home-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:28px 40px;align-items:start}
+.home-hero .home-copy{margin-top:22px}
+.home-hero .media-frame{aspect-ratio:3/4;min-height:0}
+.home-hero .pf-frame img{object-position:center 18%}
 .home-copy{display:grid;gap:22px;margin-top:28px;max-width:42rem}
 .home-side{display:grid;gap:18px}
 .home-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:28px 40px;margin-top:28px}
@@ -220,10 +223,20 @@ body{min-height:100vh;background:#fff}
 .skills h3{margin:0 0 6px}
 @container (max-width: 760px){
   .home-hero,.home-split,.proj-hero{grid-template-columns:minmax(0,1fr)}
+  .home-hero{display:flex;flex-direction:column;align-items:stretch}
+  .home-hero>.stack:first-child{display:contents}
+  .home-hero h1{order:1}
+  .home-hero>.stack:last-child{order:2;width:100%}
+  .home-hero .home-copy{order:3}
   .media-frame{min-height:0}
 }
 @media (max-width: 760px){
   .home-hero,.home-split,.proj-hero{grid-template-columns:minmax(0,1fr)}
+  .home-hero{display:flex;flex-direction:column;align-items:stretch}
+  .home-hero>.stack:first-child{display:contents}
+  .home-hero h1{order:1}
+  .home-hero>.stack:last-child{order:2;width:100%}
+  .home-hero .home-copy{order:3}
   .pf-head.has-menu .pf-menu-btn{display:grid}
   .pf-head.has-menu .pf-nav a{display:none}
 }
