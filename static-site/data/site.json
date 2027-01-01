@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798845917948,
+  "updatedAt": 1798846079813,
   "pages": [
     {
       "id": "home",
@@ -648,7 +648,8 @@
               "title": "Turret V1",
               "label": "V1 prototype"
             }
-          ]
+          ],
+          "showParts": false
         },
         {
           "id": "tu-div2",
