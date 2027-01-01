@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798845597420,
+  "updatedAt": 1798845890921,
   "pages": [
     {
       "id": "home",
@@ -469,13 +469,13 @@
         {
           "id": "fog-stand-t",
           "type": "text",
-          "html": "<p>Still in progress. Mechanical design and fabrication are underway. Motor integration and field-ready actuation are next, including open/close on a schedule or condition trigger.</p>"
+          "html": "<p>Still in progress. Mechanical design and fabrication are done. Currently working on PCB and coding it to open when needed</p>"
         },
         {
           "id": "fog-cad",
           "type": "cad",
           "heading": "CAD assembly",
-          "intro": "Orbit the door mechanism, isolate parts, explode the assembly, cut a section, and measure between two points.",
+          "intro": "",
           "models": [
             {
               "src": "models/fog-collector.glb",
