@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798844806049,
+  "updatedAt": 1798845597420,
   "pages": [
     {
       "id": "home",
@@ -387,7 +387,7 @@
             {
               "id": "fog-ta",
               "type": "text",
-              "html": "<p>A motorized door that opens for fog collection and closes to keep dust and debris out of remote fog collectors near farms and open terrain.</p>"
+              "html": "<p>A motorized door that opens for fog collector and closes to keep dust and debris out of remote fog collectors near farms and open terrain. The professor uses the fog water to test for contaminates and chemicals.&nbsp;</p>"
             },
             {
               "id": "fog-h3b",
@@ -398,7 +398,7 @@
             {
               "id": "fog-tb",
               "type": "text",
-              "html": "<p>Fog collectors often sit in remote sites. In one location, tractors kicked up heavy dust that could contaminate the system. The door stays closed when collection is not needed, and opens when fog is present so the collector can do its job.</p>"
+              "html": "<p>Fog collectors often sit in remote sites. For example, in one location, tractors kicked up heavy dust that could contaminate the system. The door stays closed when collection is not needed, and opens when fog is present so the collector can do its job.</p>"
             },
             {
               "id": "fog-h3c",
