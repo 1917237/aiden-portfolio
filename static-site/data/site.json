@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798844771796,
+  "updatedAt": 1798844806049,
   "pages": [
     {
       "id": "home",
@@ -311,7 +311,7 @@
           "id": "tg-cad",
           "type": "cad",
           "heading": "CAD assembly",
-          "intro": "The gauge housing and mounts, exported from CAD. Use the part list, explode, section, and measure tools to inspect the assembly.",
+          "intro": "",
           "models": [
             {
               "src": "models/turbo-gauge.glb",
