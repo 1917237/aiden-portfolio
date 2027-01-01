@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798844068067,
+  "updatedAt": 1798844070983,
   "pages": [
     {
       "id": "home",
@@ -58,7 +58,7 @@
                     {
                       "id": "home-interests-t",
                       "type": "text",
-                      "html": "<ul class=\"note-list\"><li>Engineering and robotics</li><li>Hiking and backpacking</li><li>Surfing and fishing</li><li>Martial arts</li><li>Sensor integreation&nbsp;</li></ul>"
+                      "html": "<ul class=\"note-list\"><li>Engineering and robotics</li><li>Hiking and backpacking</li><li>Surfing and fishing</li><li>Martial arts</li><li>Sensor integration&nbsp;</li></ul>"
                     }
                   ]
                 }
