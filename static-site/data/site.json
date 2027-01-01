@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798845890921,
+  "updatedAt": 1798845917948,
   "pages": [
     {
       "id": "home",
@@ -482,7 +482,8 @@
               "title": "Fog collector door",
               "label": "Fog collector door"
             }
-          ]
+          ],
+          "showParts": false
         },
         {
           "id": "fog-div2",
