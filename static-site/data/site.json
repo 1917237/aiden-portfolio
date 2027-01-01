@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798844070983,
+  "updatedAt": 1798844708546,
   "pages": [
     {
       "id": "home",
@@ -223,7 +223,7 @@
             {
               "id": "tg-ta",
               "type": "text",
-              "html": "<p>A DIY boost, intake air temperature, and oil temperature gauge for a 2025 Acura Integra. I wanted a dual round-display layout that off-the-shelf units did not give me, at a price that made sense, without splicing factory sensors.</p>"
+              "html": "<p>A DIY boost, intake air temperature, and oil temperature gauge for a 2025 Acura Integra. I wanted a dual round-display layout that off-the-shelf units did not give me, at a price that made sense. My goal was to not splice into any tubes in the car and only read from the car.&nbsp;</p>"
             },
             {
               "id": "tg-h3b",
@@ -234,7 +234,7 @@
             {
               "id": "tg-tb",
               "type": "text",
-              "html": "<p>Read-only OBD-II / CAN data into an ESP32, shown on two round TFTs: a 2.1&quot; GC9B72 for boost and a 1.28&quot; GC9A01 for IAT and oil temp. Power is planned from a fused 12V tap through a buck converter. Unplug the OBD cable and the car is stock again.</p>"
+              "html": "<p>Read-only OBD-II / CAN data into an ESP32, shown on two round TFTs for boost, IAT, and oil temp. Power is planned from a fused 12V tap through a buck converter. Unplug the OBD cable, and the car is stock again.</p>"
             },
             {
               "id": "tg-h3c",
@@ -318,7 +318,24 @@
               "title": "Turbo gauge",
               "label": "Turbo gauge"
             }
-          ]
+          ],
+          "partNames": {
+            "models/turbo-gauge.glb": {
+              "0": "Big gauge back",
+              "1": "back of big screen",
+              "2": "Big screen holder",
+              "3": "Small screen",
+              "4": "Light sensor",
+              "5": "Small front",
+              "6": "button cover",
+              "7": "Small back",
+              "8": "Button",
+              "9": "Big screen front",
+              "10": "Small screen holder",
+              "11": "Button holder",
+              "12": "Big front"
+            }
+          }
         },
         {
           "id": "tg-div2",
