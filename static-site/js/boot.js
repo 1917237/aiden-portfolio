@@ -28,7 +28,7 @@
     initPageWidgets(document);
     if (pageEl.querySelector("[data-apple-game]")) {
       try {
-        await import("./apple-game.js");
+        await import("./apple-game.js?v=ag2");
         initAppleGame(document);
       } catch (gameErr) {
         console.error(gameErr);
