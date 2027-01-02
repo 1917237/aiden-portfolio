@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798846079813,
+  "updatedAt": 1798857000000,
   "pages": [
     {
       "id": "home",
@@ -160,6 +160,14 @@
                   "title": "Sentinel AI",
                   "text": "Multi-agent system that simulates, detects, and investigates cloud breaches",
                   "contain": false
+                },
+                {
+                  "href": "apple-game.html",
+                  "src": "img/apple-game.png",
+                  "alt": "VGA apple game screen with a tree, apples, and a yellow basket",
+                  "title": "Apple Game",
+                  "text": "CSE 100 VGA game in Verilog on a Basys 3, playable here in the browser",
+                  "contain": true
                 }
               ]
             }
@@ -795,6 +803,146 @@
         }
       ],
       "description": "Multi-agent system that simulates, detects, and investigates cloud security breaches."
+    },
+    {
+      "id": "apple-game",
+      "href": "apple-game.html",
+      "label": "Apple Game",
+      "title": "Apple Game · Aiden Luo",
+      "nav": true,
+      "project": true,
+      "cover": "img/apple-game.png",
+      "blocks": [
+        {
+          "id": "ag-h1",
+          "type": "heading",
+          "level": 1,
+          "html": "Apple Game"
+        },
+        {
+          "id": "ag-hero",
+          "type": "split",
+          "className": "proj-hero",
+          "left": [
+            {
+              "id": "ag-board",
+              "type": "image",
+              "src": "img/basys3-placeholder.svg",
+              "alt": "Placeholder for a Basys 3 board photo",
+              "cap": "Basys 3 photo coming later",
+              "contain": true
+            }
+          ],
+          "right": [
+            {
+              "id": "ag-h3a",
+              "type": "heading",
+              "level": 3,
+              "html": "CSE 100 final lab on a Basys 3"
+            },
+            {
+              "id": "ag-ta",
+              "type": "text",
+              "html": "<p>A 640×480 VGA game written in Verilog for a Digilent Basys 3. Eight apples sit in a tree, ripen from green to red, then fall. A yellow basket catches them. The board drove a monitor over VGA and HDMI; this page is a playable recreation of that same game.</p>"
+            },
+            {
+              "id": "ag-h3b",
+              "type": "heading",
+              "level": 3,
+              "html": "How it played"
+            },
+            {
+              "id": "ag-tb",
+              "type": "text",
+              "html": "<p>The center button started a round. Left and right moved the basket one pixel per frame. Catching an apple added a point on the seven-segment display. Missing four apples ended the game and froze the basket. The up button reset the board.</p>"
+            },
+            {
+              "id": "ag-h3c",
+              "type": "heading",
+              "level": 3,
+              "html": "Hardware"
+            },
+            {
+              "id": "ag-tc",
+              "type": "text",
+              "html": "<ul class=\"note-list\"><li>Basys 3 FPGA, 100 MHz board clock stepped down to a 25 MHz pixel clock</li><li>VGA timing, apple and game state machines, LFSR drop picker</li><li>Score on the seven-segment display, lives on the first four LEDs</li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "ag-play",
+          "type": "game",
+          "heading": "Play it here",
+          "intro": "The board is back in the lab, so this canvas follows the same rules as the Verilog: ripening apples, a 10×10 basket, four lives, and a score that stops at 99."
+        },
+        {
+          "id": "ag-div",
+          "type": "divider"
+        },
+        {
+          "id": "ag-built",
+          "type": "section",
+          "blocks": [
+            {
+              "id": "ag-built-h",
+              "type": "heading",
+              "level": 2,
+              "html": "How it is built"
+            },
+            {
+              "id": "ag-built-split",
+              "type": "split",
+              "className": "proj-hero",
+              "left": [
+                {
+                  "id": "ag-fsm-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "State machines"
+                },
+                {
+                  "id": "ag-fsm-t",
+                  "type": "text",
+                  "html": "<p>The game controller is a one-hot machine with Pause, Play, and Game Over. Each apple has its own Ripen, Fall, and Blink machine. In automatic mode an LFSR picks which ripe apple falls. Switch 14 turns on manual mode, and switches 2 through 0 pick the apple.</p>"
+                }
+              ],
+              "right": [
+                {
+                  "id": "ag-pix-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "Pixels"
+                },
+                {
+                  "id": "ag-pix-t",
+                  "type": "text",
+                  "html": "<p>VGA counters walk every pixel. The draw logic paints a red border, then apples, the yellow basket, a brown trunk, a green canopy, and green ground. Lives shift right on a miss, so the four LEDs go from 1111 down to 0000.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ag-stand-h",
+          "type": "heading",
+          "level": 3,
+          "html": "Where it stands"
+        },
+        {
+          "id": "ag-stand-t",
+          "type": "text",
+          "html": "<p>The lab board went back after the class. The playable version above is here so the game can still be shown. A photo of the Basys 3 setup can replace the placeholder when I have one.</p>"
+        },
+        {
+          "id": "ag-div2",
+          "type": "divider"
+        },
+        {
+          "id": "ag-pnav",
+          "type": "pnav"
+        }
+      ],
+      "description": "CSE 100 VGA apple game, originally built in Verilog for a Basys 3 board."
     }
   ]
 }

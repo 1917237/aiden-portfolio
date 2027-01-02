@@ -96,6 +96,14 @@
     return wrap(block, html);
   }
 
+  function appleGame(block) {
+    var html =
+      (block.heading ? '<h2 class="pf-h pf-h2">' + esc(block.heading) + "</h2>" : "") +
+      (block.intro ? '<div class="pf-text"><p>' + esc(block.intro) + "</p></div>" : "") +
+      '<div data-apple-game></div>';
+    return wrap(block, '<section class="section ag-wrap">' + html + "</section>");
+  }
+
   function cad(block) {
     var models = block.models && block.models.length ? block.models : [{ src: block.src, title: block.title, label: block.title }];
     var first = models[0] || {};
@@ -172,6 +180,7 @@
       case "file": return fileBlock(block);
       case "video": return video(block);
       case "cad": return cad(block);
+      case "game": return appleGame(block);
       case "divider": return divider(block);
       case "button": return button(block);
       case "stack": return stack(block);
@@ -209,6 +218,7 @@
       case "file": return { id: id, type: "file", href: "files/Aiden-Luo-resume.pdf", label: "File", meta: "", kind: "PDF" };
       case "video": return { id: id, type: "video", src: "https://www.youtube.com/embed/tu23g2kht-A", title: "Video", cap: "" };
       case "cad": return { id: id, type: "cad", heading: "CAD assembly", intro: "Orbit, isolate, explode, section, and measure.", showParts: true, partNames: {}, models: [{ src: "models/fog-collector.glb", title: "CAD model", label: "CAD model" }] };
+      case "game": return { id: id, type: "game", heading: "Play the game", intro: "A browser recreation of the Basys 3 VGA apple game." };
       case "divider": return { id: id, type: "divider" };
       case "button": return { id: id, type: "button", label: "Open", href: "index.html", style: "solid" };
       case "split": return { id: id, type: "split", className: "proj-hero", left: [window.blankBlock("heading"), window.blankBlock("text")], right: [window.blankBlock("heading"), window.blankBlock("text")] };

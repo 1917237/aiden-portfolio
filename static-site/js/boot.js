@@ -26,6 +26,14 @@
     pageEl.innerHTML = renderPage(page, site);
     initSiteChrome();
     initPageWidgets(document);
+    if (pageEl.querySelector("[data-apple-game]")) {
+      try {
+        await import("./apple-game.js");
+        initAppleGame(document);
+      } catch (gameErr) {
+        console.error(gameErr);
+      }
+    }
     if (pageEl.querySelector("[data-cad]")) {
       try {
         var cad = await import("./cad-viewer.js");

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    if (location.protocol === "http:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+      location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Apple Game · Aiden Luo</title>
+  <meta name="description" content="CSE 100 VGA apple game, originally built in Verilog for a Basys 3 board.">
+  <link rel="icon" href="img/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="apple-game">
+  <div id="site" class="pf" data-mode="light" style="--pf-w:1080px;--pf-m:96px;--pf-body:'IBM Plex Sans';--pf-head:'IBM Plex Sans';--pf-mono:'IBM Plex Mono'">
+    <main class="pf-main">
+      <div class="pf-wrap" id="page"></div>
+    </main>
+  </div>
+  <script src="js/load-site.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/site.js"></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+  <script src="js/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Basys 3 photo placeholder">
+  <rect width="800" height="600" fill="#1a1e24"/>
+  <rect x="90" y="110" width="620" height="380" rx="18" fill="#2a313c" stroke="#8aa9ff" stroke-width="3"/>
+  <rect x="130" y="150" width="220" height="160" rx="8" fill="#111318"/>
+  <rect x="390" y="168" width="260" height="18" rx="4" fill="#3d4654"/>
+  <rect x="390" y="206" width="260" height="18" rx="4" fill="#3d4654"/>
+  <rect x="390" y="244" width="260" height="18" rx="4" fill="#3d4654"/>
+  <circle cx="180" cy="390" r="22" fill="#2457d6"/>
+  <circle cx="250" cy="390" r="22" fill="#3d4654"/>
+  <circle cx="320" cy="390" r="22" fill="#3d4654"/>
+  <circle cx="390" cy="390" r="22" fill="#3d4654"/>
+  <circle cx="460" cy="390" r="22" fill="#3d4654"/>
+  <text x="400" y="540" text-anchor="middle" fill="#9ba3ae" font-family="IBM Plex Sans, sans-serif" font-size="22">Basys 3 photo coming later</text>
+</svg>
