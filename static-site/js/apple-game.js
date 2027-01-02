@@ -226,7 +226,7 @@
             "<option>4</option><option>5</option><option>6</option><option>7</option>" +
           "</select></label>" +
         "</div>" +
-        '<p class="ag-help">Click the screen first. Arrow keys or A/D move the basket. Space starts. Down drops in manual mode. R resets, like the up button on the board.</p>' +
+        '<p class="ag-help">Press Start, then use Left/Right or the arrow keys. Space also starts. R resets.</p>' +
       "</div>";
 
     var canvas = host.querySelector(".ag-screen");
@@ -306,7 +306,14 @@
       });
     });
 
+    function typing(el) {
+      if (!el) return false;
+      var tag = (el.tagName || "").toLowerCase();
+      return tag === "input" || tag === "select" || tag === "textarea" || el.isContentEditable;
+    }
+
     function onKey(e, down) {
+      if (typing(e.target)) return;
       var k = e.key;
       var used = true;
       if (k === "ArrowLeft" || k === "a" || k === "A") keys.left = down;
@@ -320,8 +327,10 @@
       if (used) e.preventDefault();
     }
 
-    canvas.addEventListener("keydown", function (e) { onKey(e, true); });
-    canvas.addEventListener("keyup", function (e) { onKey(e, false); });
+    function keyDown(e) { onKey(e, true); }
+    function keyUp(e) { onKey(e, false); }
+    window.addEventListener("keydown", keyDown);
+    window.addEventListener("keyup", keyUp);
     canvas.addEventListener("click", function () { canvas.focus(); });
 
     drawScene(ctx, state);
@@ -331,6 +340,8 @@
     host._appleGameStop = function () {
       alive = false;
       cancelAnimationFrame(raf);
+      window.removeEventListener("keydown", keyDown);
+      window.removeEventListener("keyup", keyUp);
     };
   }
 

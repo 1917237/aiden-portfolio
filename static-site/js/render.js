@@ -101,7 +101,7 @@
       (block.heading ? '<h2 class="pf-h pf-h2">' + esc(block.heading) + "</h2>" : "") +
       (block.intro ? '<div class="pf-text"><p>' + esc(block.intro) + "</p></div>" : "") +
       '<div data-apple-game></div>';
-    return wrap(block, '<section class="section ag-wrap">' + html + "</section>");
+    return wrap(block, '<section class="ag-wrap">' + html + "</section>");
   }
 
   function cad(block) {

@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798857000000,
+  "updatedAt": 1798858200000,
   "pages": [
     {
       "id": "home",
@@ -820,6 +820,12 @@
           "html": "Apple Game"
         },
         {
+          "id": "ag-play",
+          "type": "game",
+          "heading": "Play",
+          "intro": "A small playable version of the Basys 3 game. Press Start, then move the basket with Left and Right or the arrow keys."
+        },
+        {
           "id": "ag-hero",
           "type": "split",
           "className": "proj-hero",
@@ -868,12 +874,6 @@
               "html": "<ul class=\"note-list\"><li>Basys 3 FPGA, 100 MHz board clock stepped down to a 25 MHz pixel clock</li><li>VGA timing, apple and game state machines, LFSR drop picker</li><li>Score on the seven-segment display, lives on the first four LEDs</li></ul>"
             }
           ]
-        },
-        {
-          "id": "ag-play",
-          "type": "game",
-          "heading": "Play it here",
-          "intro": "The board is back in the lab, so this canvas follows the same rules as the Verilog: ripening apples, a 10×10 basket, four lives, and a score that stops at 99."
         },
         {
           "id": "ag-div",
