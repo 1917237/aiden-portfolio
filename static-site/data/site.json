@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798860000000,
+  "updatedAt": 1798862017844,
   "pages": [
     {
       "id": "home",
@@ -168,6 +168,14 @@
                   "title": "Apple Game",
                   "text": "CSE 100 VGA game in Verilog on a Basys 3, playable here in the browser",
                   "contain": true
+                },
+                {
+                  "href": "cycloidal-drive.html",
+                  "src": "",
+                  "alt": "Cycloidal Drive",
+                  "title": "Cycloidal Drive",
+                  "text": "A cycloidal drive for a robotic arm.",
+                  "contain": false
                 }
               ]
             }
@@ -943,6 +951,137 @@
         }
       ],
       "description": "CSE 100 VGA apple game, originally built in Verilog for a Basys 3 board."
+    },
+    {
+      "id": "cycloidal-drive",
+      "href": "cycloidal-drive.html",
+      "label": "Cycloidal Drive",
+      "title": "Cycloidal Drive · Aiden Luo",
+      "nav": true,
+      "project": true,
+      "cover": "",
+      "description": "A cycloidal drive for a robotic arm.",
+      "blocks": [
+        {
+          "id": "cyc-h1",
+          "type": "heading",
+          "level": 1,
+          "html": "Cycloidal Drive"
+        },
+        {
+          "id": "cyc-hero",
+          "type": "split",
+          "className": "proj-hero",
+          "left": [
+            {
+              "id": "cyc-note",
+              "type": "callout",
+              "html": "<p>Photo coming. The CAD model will go in below once the file is added.</p>"
+            }
+          ],
+          "right": [
+            {
+              "id": "cyc-h-what",
+              "type": "heading",
+              "level": 3,
+              "html": "What it is"
+            },
+            {
+              "id": "cyc-t-what",
+              "type": "text",
+              "html": "<p>A cycloidal drive I am designing for a robotic arm.</p>"
+            },
+            {
+              "id": "cyc-h-prob",
+              "type": "heading",
+              "level": 3,
+              "html": "The problem"
+            },
+            {
+              "id": "cyc-t-prob",
+              "type": "text",
+              "html": "<p>The arm needs a compact joint drive. A cycloidal drive gives a high reduction in a small package.</p>"
+            },
+            {
+              "id": "cyc-h-notes",
+              "type": "heading",
+              "level": 3,
+              "html": "Design notes"
+            },
+            {
+              "id": "cyc-t-notes",
+              "type": "text",
+              "html": "<ul class=\"note-list\"><li>Built for a robot arm joint</li><li>Still in design</li><li>CAD model coming next</li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "cyc-div",
+          "type": "divider"
+        },
+        {
+          "id": "cyc-built",
+          "type": "section",
+          "blocks": [
+            {
+              "id": "cyc-built-h",
+              "type": "heading",
+              "level": 2,
+              "html": "How it is built"
+            },
+            {
+              "id": "cyc-built-split",
+              "type": "split",
+              "className": "proj-hero",
+              "left": [
+                {
+                  "id": "cyc-mech-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "Mechanism"
+                },
+                {
+                  "id": "cyc-mech-t",
+                  "type": "text",
+                  "html": "<p>A cycloidal disc rolls inside a ring of pins. That motion is the reduction stage for the joint.</p>"
+                }
+              ],
+              "right": [
+                {
+                  "id": "cyc-con-h",
+                  "type": "heading",
+                  "level": 3,
+                  "html": "Constraints"
+                },
+                {
+                  "id": "cyc-con-t",
+                  "type": "text",
+                  "html": "<p>It has to fit a robot arm joint, so the package stays compact while the reduction stays high.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cyc-stand-h",
+          "type": "heading",
+          "level": 3,
+          "html": "Where it stands"
+        },
+        {
+          "id": "cyc-stand-t",
+          "type": "text",
+          "html": "<p>In progress. I will add the CAD model here as soon as the file is in.</p>"
+        },
+        {
+          "id": "cyc-div2",
+          "type": "divider"
+        },
+        {
+          "id": "cyc-pnav",
+          "type": "pnav"
+        }
+      ]
     }
   ]
 }
