@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798862017844,
+  "updatedAt": 1798913979607,
   "pages": [
     {
       "id": "home",
@@ -976,7 +976,7 @@
             {
               "id": "cyc-note",
               "type": "callout",
-              "html": "<p>Photo coming. The CAD model will go in below once the file is added.</p>"
+              "html": "<p>Photo coming.</p>"
             }
           ],
           "right": [
@@ -1011,7 +1011,7 @@
             {
               "id": "cyc-t-notes",
               "type": "text",
-              "html": "<ul class=\"note-list\"><li>Built for a robot arm joint</li><li>Still in design</li><li>CAD model coming next</li></ul>"
+              "html": "<ul class=\"note-list\"><li>Built for a robot arm joint</li><li>Still in design</li><li>CAD assembly is on this page</li></ul>"
             }
           ]
         },
@@ -1071,7 +1071,21 @@
         {
           "id": "cyc-stand-t",
           "type": "text",
-          "html": "<p>In progress. I will add the CAD model here as soon as the file is in.</p>"
+          "html": "<p>In progress. The CAD assembly is on this page.</p>"
+        },
+        {
+          "id": "cyc-cad",
+          "type": "cad",
+          "heading": "CAD assembly",
+          "intro": "",
+          "models": [
+            {
+              "src": "models/cycloidal-drive.glb",
+              "title": "Cycloidal Drive",
+              "label": "Cycloidal Drive"
+            }
+          ],
+          "showParts": false
         },
         {
           "id": "cyc-div2",
