@@ -2,7 +2,7 @@
   "name": "Aiden Luo",
   "footerLeft": "© 2026 Aiden Luo",
   "footerRight": "San Diego / Santa Cruz",
-  "updatedAt": 1798858200000,
+  "updatedAt": 1798860000000,
   "pages": [
     {
       "id": "home",
@@ -823,7 +823,7 @@
           "id": "ag-play",
           "type": "game",
           "heading": "Play",
-          "intro": "A small playable version of the Basys 3 game. Press Start, then move the basket with Left and Right or the arrow keys."
+          "intro": "The VGA screen is the game. The board on the right is a fake Basys 3 with the same 7-seg score, life LEDs, buttons, and switches as the lab setup."
         },
         {
           "id": "ag-hero",

@@ -183,21 +183,59 @@
     ctx.fillRect(632, 0, 8, H);
   }
 
-  function drawDigit(ctx, n) {
-    var bits = SEG[n] || 0;
-    var w = 18, h = 28, t = 3;
-    ctx.clearRect(0, 0, w, h);
-    function seg(bit, sx, sy, sw, sh) {
-      ctx.fillStyle = (bits & bit) ? "#ff3b30" : "#3a1010";
-      ctx.fillRect(sx, sy, sw, sh);
+  function digitHtml(id) {
+    return '<span class="b3-digit" data-digit="' + id + '">' +
+      '<i data-seg="1"></i><i data-seg="2"></i><i data-seg="4"></i><i data-seg="8"></i>' +
+      '<i data-seg="16"></i><i data-seg="32"></i><i data-seg="64"></i><b data-dp></b></span>';
+  }
+
+  function paintDigit(el, n, on, dp) {
+    var bits = on ? (SEG[n] || 0) : 0;
+    el.classList.toggle("lit", !!on || !!dp);
+    el.querySelectorAll("[data-seg]").forEach(function (seg) {
+      seg.classList.toggle("on", !!(bits & Number(seg.getAttribute("data-seg"))));
+    });
+    el.querySelector("[data-dp]").classList.toggle("on", !!dp);
+  }
+
+  function boardHtml() {
+    var leds = "";
+    var sw = "";
+    var i;
+    for (i = 15; i >= 0; i--) leds += '<i class="b3-led" data-led="' + i + '" title="LD' + i + '"></i>';
+    for (i = 15; i >= 0; i--) {
+      sw += '<button type="button" class="b3-sw" data-sw="' + i + '" aria-pressed="false" title="SW' + i + '"><span></span><em>' + i + "</em></button>";
     }
-    seg(0x01, t, 0, w - 2 * t, t);
-    seg(0x02, w - t, t, t, h / 2 - t);
-    seg(0x04, w - t, h / 2, t, h / 2 - t);
-    seg(0x08, t, h - t, w - 2 * t, t);
-    seg(0x10, 0, h / 2, t, h / 2 - t);
-    seg(0x20, 0, t, t, h / 2 - t);
-    seg(0x40, t, h / 2 - 1, w - 2 * t, t);
+    return (
+      '<div class="b3" aria-label="Fake Basys 3 board">' +
+        '<div class="b3-top">' +
+          '<span class="b3-pwr" title="Power switch">PWR</span>' +
+          '<span class="b3-usb" title="USB">USB</span>' +
+          '<span class="b3-jack" title="Power jack"></span>' +
+          '<span class="b3-vga" title="VGA">VGA</span>' +
+        "</div>" +
+        '<div class="b3-body">' +
+          '<div class="b3-pmod" aria-hidden="true"><i></i><i></i><b>JA</b><b>JB</b></div>' +
+          '<div class="b3-core">' +
+            '<div class="b3-chip"><span>XC7A35T</span><small>ARTIX-7</small></div>' +
+            '<div class="b3-io">' +
+              '<div class="b3-disp">' + digitHtml(3) + digitHtml(2) + digitHtml(1) + digitHtml(0) + "</div>" +
+              '<div class="b3-pad">' +
+                '<button type="button" class="b3-btn u" data-press="reset" title="BTNU reset">U</button>' +
+                '<button type="button" class="b3-btn l" data-hold="left" title="BTNL left">L</button>' +
+                '<button type="button" class="b3-btn c" data-press="go" title="BTNC start">C</button>' +
+                '<button type="button" class="b3-btn r" data-hold="right" title="BTNR right">R</button>' +
+                '<button type="button" class="b3-btn d" data-press="drop" title="BTND drop">D</button>' +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="b3-pmod r" aria-hidden="true"><i></i><b>JC</b></div>' +
+        "</div>" +
+        '<div class="b3-leds">' + leds + "</div>" +
+        '<div class="b3-switches">' + sw + "</div>" +
+        '<div class="b3-brand"><span>DIGILENT</span><span>BASYS 3</span></div>' +
+      "</div>"
+    );
   }
 
   function mount(host) {
@@ -206,44 +244,25 @@
 
     host.innerHTML =
       '<div class="ag">' +
-        '<div class="ag-board">' +
-          '<canvas class="ag-screen" width="640" height="480" tabindex="0" aria-label="Apple game screen"></canvas>' +
-          '<div class="ag-panel">' +
-            '<div class="ag-score" aria-live="polite"><span class="ag-7" data-tens></span><span class="ag-7" data-ones></span></div>' +
-            '<div class="ag-lives" data-lives></div>' +
-            '<div class="ag-status" data-status>Paused</div>' +
+        '<div class="ag-setup">' +
+          '<div class="ag-monitor">' +
+            '<div class="ag-bezel">' +
+              '<canvas class="ag-screen" width="640" height="480" tabindex="0" aria-label="Apple game VGA screen"></canvas>' +
+            "</div>" +
+            '<div class="ag-neck"></div><div class="ag-foot"></div>' +
           "</div>" +
+          boardHtml() +
         "</div>" +
-        '<div class="ag-controls">' +
-          '<button type="button" data-hold="left">Left</button>' +
-          '<button type="button" data-hold="right">Right</button>' +
-          '<button type="button" data-press="go">Start</button>' +
-          '<button type="button" data-press="drop">Drop</button>' +
-          '<button type="button" data-press="reset">Reset</button>' +
-          '<label class="ag-man"><input type="checkbox" data-manual> Manual drop</label>' +
-          '<label class="ag-which">Apple <select data-which>' +
-            "<option>0</option><option>1</option><option>2</option><option>3</option>" +
-            "<option>4</option><option>5</option><option>6</option><option>7</option>" +
-          "</select></label>" +
-        "</div>" +
-        '<p class="ag-help">Press Start, then use Left/Right or the arrow keys. Space also starts. R resets.</p>' +
+        '<p class="ag-help">On the board: BTNC starts, BTNL/BTNR move, BTND drops, BTNU resets. SW14 is manual mode. SW2–SW0 pick the apple. The right two 7-seg digits are the score. LD3–LD0 are lives.</p>' +
       "</div>";
 
     var canvas = host.querySelector(".ag-screen");
     var ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = false;
-    var tensCanvas = document.createElement("canvas");
-    var onesCanvas = document.createElement("canvas");
-    tensCanvas.width = onesCanvas.width = 18;
-    tensCanvas.height = onesCanvas.height = 28;
-    host.querySelector("[data-tens]").appendChild(tensCanvas);
-    host.querySelector("[data-ones]").appendChild(onesCanvas);
-    var livesEl = host.querySelector("[data-lives]");
-    var statusEl = host.querySelector("[data-status]");
-    var manualEl = host.querySelector("[data-manual]");
-    var whichEl = host.querySelector("[data-which]");
 
     var state = freshState();
+    var sw = [];
+    for (var s = 0; s < 16; s++) sw[s] = false;
     var keys = { left: false, right: false };
     var pulse = { go: false, drop: false, reset: false };
     var last = 0;
@@ -251,13 +270,22 @@
     var raf = 0;
     var alive = true;
 
-    function paintHud() {
-      drawDigit(tensCanvas.getContext("2d"), state.tens);
-      drawDigit(onesCanvas.getContext("2d"), state.ones);
-      var html = "";
-      for (var i = 0; i < 4; i++) html += '<i class="' + ((state.lives >> i) & 1 ? "on" : "") + '"></i>';
-      livesEl.innerHTML = html;
-      statusEl.textContent = state.over ? "Game over" : state.play ? "Playing" : "Paused";
+    function which() {
+      return (sw[2] ? 4 : 0) + (sw[1] ? 2 : 0) + (sw[0] ? 1 : 0);
+    }
+
+    function paintBoard() {
+      var i;
+      paintDigit(host.querySelector('[data-digit="3"]'), 0, false, state.over);
+      paintDigit(host.querySelector('[data-digit="2"]'), 0, false, state.over);
+      paintDigit(host.querySelector('[data-digit="1"]'), state.tens, true, state.over);
+      paintDigit(host.querySelector('[data-digit="0"]'), state.ones, true, state.over);
+      for (i = 0; i < 16; i++) {
+        host.querySelector('[data-led="' + i + '"]').classList.toggle("on", i < 4 && !!((state.lives >> i) & 1));
+        var btn = host.querySelector('[data-sw="' + i + '"]');
+        btn.classList.toggle("on", sw[i]);
+        btn.setAttribute("aria-pressed", sw[i] ? "true" : "false");
+      }
     }
 
     function frame() {
@@ -267,14 +295,14 @@
         go: pulse.go,
         drop: pulse.drop,
         reset: pulse.reset,
-        manual: manualEl.checked,
-        which: Number(whichEl.value) || 0
+        manual: sw[14],
+        which: which()
       });
       pulse.go = false;
       pulse.drop = false;
       pulse.reset = false;
       drawScene(ctx, state);
-      paintHud();
+      paintBoard();
     }
 
     function loop(now) {
@@ -292,8 +320,8 @@
 
     host.querySelectorAll("[data-hold]").forEach(function (btn) {
       var name = btn.getAttribute("data-hold");
-      function down(e) { e.preventDefault(); keys[name] = true; canvas.focus(); }
-      function up() { keys[name] = false; }
+      function down(e) { e.preventDefault(); keys[name] = true; btn.classList.add("press"); }
+      function up() { keys[name] = false; btn.classList.remove("press"); }
       btn.addEventListener("pointerdown", down);
       btn.addEventListener("pointerup", up);
       btn.addEventListener("pointerleave", up);
@@ -302,7 +330,13 @@
     host.querySelectorAll("[data-press]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         pulse[btn.getAttribute("data-press")] = true;
-        canvas.focus();
+      });
+    });
+    host.querySelectorAll("[data-sw]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var i = Number(btn.getAttribute("data-sw"));
+        sw[i] = !sw[i];
+        paintBoard();
       });
     });
 
@@ -321,9 +355,13 @@
       else if (down && (k === " " || k === "c" || k === "C" || k === "Enter")) pulse.go = true;
       else if (down && (k === "ArrowDown" || k === "s" || k === "S")) pulse.drop = true;
       else if (down && (k === "r" || k === "R" || k === "u" || k === "U")) pulse.reset = true;
-      else if (down && (k === "m" || k === "M")) manualEl.checked = !manualEl.checked;
-      else if (down && k >= "0" && k <= "7") whichEl.value = k;
-      else used = false;
+      else if (down && (k === "m" || k === "M")) sw[14] = !sw[14];
+      else if (down && k >= "0" && k <= "7") {
+        var n = Number(k);
+        sw[0] = !!(n & 1);
+        sw[1] = !!(n & 2);
+        sw[2] = !!(n & 4);
+      } else used = false;
       if (used) e.preventDefault();
     }
 
@@ -331,10 +369,9 @@
     function keyUp(e) { onKey(e, false); }
     window.addEventListener("keydown", keyDown);
     window.addEventListener("keyup", keyUp);
-    canvas.addEventListener("click", function () { canvas.focus(); });
 
     drawScene(ctx, state);
-    paintHud();
+    paintBoard();
     raf = requestAnimationFrame(loop);
 
     host._appleGameStop = function () {
